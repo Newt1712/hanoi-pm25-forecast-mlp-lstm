@@ -1,0 +1,10 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# rebuilt by src/windows.py
+data/windows/
+
+# trained weights: rebuilt by src/train.py; the CSV logs in runs/ are kept
+*.pt
