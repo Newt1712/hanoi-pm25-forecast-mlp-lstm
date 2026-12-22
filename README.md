@@ -24,7 +24,17 @@ python -m pip install -r requirements.txt
 | `runs/` | Log từng epoch của mỗi lần train (CSV) |
 | `notebooks/` | Hình và bảng kết quả |
 
-`src/`, `runs/` và `notebooks/` xuất hiện khi có file đầu tiên.
+`runs/` và `notebooks/` xuất hiện khi có file đầu tiên.
+
+## Chạy
+
+```bash
+python src/windows.py            # tạo data/windows/train_val.npz và test_locked.npz, tự kiểm tra
+python src/windows.py --show 3   # in thêm 3 cửa sổ ngẫu nhiên để đối chiếu tay với data/raw
+python -m pytest tests           # kiểm tra căn giờ trên dữ liệu giả
+```
+
+`train_val.npz` gồm `X_train`, `y_train`, `t_train`, `X_val`, `y_val`, `t_val`, `x_mean`, `x_std`, `y_mean`, `y_std`, `features`. X đã z-score; y để nguyên µg/m³; t là giờ dự báo UTC.
 
 ## Quy ước dữ liệu
 
